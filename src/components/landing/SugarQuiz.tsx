@@ -143,6 +143,9 @@ const QUESTIONS = [
   },
 ];
 
+// Client deadline for the guide request (FIXES.md proposes 10 seconds).
+const GUIDE_REQUEST_DEADLINE_MS = 10000;
+
 const SugarQuiz = () => {
   const { toast } = useToast();
   const [currentStep, setCurrentStep] = useState(0);
@@ -241,7 +244,12 @@ const SugarQuiz = () => {
       return;
     }
 
+    if (isSubmitting) return;
     setIsSubmitting(true);
+
+    // Show the result and the booking button right away. The guide request runs in the background,
+    // so a slow or failed request never leaves the visitor on a disabled form.
+    setCurrentStep(totalQuestions + 2);
 
     try {
       const sorted = getSortedDimensions(scores!);
@@ -250,6 +258,7 @@ const SugarQuiz = () => {
       await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(GUIDE_REQUEST_DEADLINE_MS),
         body: JSON.stringify({
           first_name: firstName.trim(),
           email: email.trim(),
@@ -265,8 +274,8 @@ const SugarQuiz = () => {
 
       setCurrentStep(totalQuestions + 2);
     } catch (error) {
-      console.error("Error submitting quiz:", error);
-      setCurrentStep(totalQuestions + 2);
+      // The result is already on screen. Nothing personal is logged.
+      console.error("Guide request failed or timed out");
     } finally {
       setIsSubmitting(false);
     }
