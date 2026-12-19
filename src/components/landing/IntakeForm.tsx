@@ -12,7 +12,7 @@ const IntakeForm = () => {
             Book a $1 Coaching Call. 45 minutes to talk through your situation, explore what might be driving your cravings, and see if coaching is a good fit.
           </p>
           <a
-            href="https://secure.gethealthie.com/appointments/embed_appt?dietitian_id=3464974&require_offering=true&offering_id=248613&hide_package_images=false&primary_color=000000"
+            href="/book?src=sugar-ready"
             target="_blank"
             rel="noopener noreferrer"
           >

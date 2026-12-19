@@ -1,16 +1,21 @@
 User-agent: Googlebot
 Allow: /
+Disallow: /book
 
 User-agent: Bingbot
 Allow: /
+Disallow: /book
 
 User-agent: Twitterbot
 Allow: /
+Disallow: /book
 
 User-agent: facebookexternalhit
 Allow: /
+Disallow: /book
 
 User-agent: *
 Allow: /
+Disallow: /book
 
 Sitemap: https://idontwantsugar.com/sitemap.xml
